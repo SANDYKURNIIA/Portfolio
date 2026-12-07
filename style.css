@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sandy Kurnia Ramadhan — portfolio
+   Sandy Kurnia Ramadhan: portfolio
    World: a technical spec sheet. Paper, ink, hairline rules, tabular numbers.
    No cards, no eyebrow labels, no glass. One accent, one authored motion.
    ========================================================================== */
@@ -1967,5 +1967,481 @@ ul {
     .foot__inner {
         flex-direction: column;
         gap: 0.6rem;
+    }
+}
+
+/* ==========================================================================
+   Lapisan interaksi baru
+   Semuanya punya alasan tertulis: garis progres = posisi dalam dokumen panjang;
+   palette = jalan pintas keyboard untuk pengguna yang memindai cepat;
+   tombol salin = satu langkah yang biasanya membuat orang salah ketik;
+   FLIP filter = gerak menjelaskan baris mana yang berpindah.
+   ========================================================================== */
+
+/* ------------------------------------------------------- garis progres -- */
+
+.progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: transparent;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.progress__bar {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 120ms linear;
+}
+
+/* ---------------------------------------------------- pemicu command k -- */
+
+.nav__sep {
+    width: 1px;
+    align-self: stretch;
+    margin-block: 0.55rem;
+    background: var(--rule);
+}
+
+.nav__cmdk {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    min-height: 2.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.35rem;
+    background: var(--paper-2);
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: border-color var(--t), color var(--t), background var(--t);
+}
+
+.nav__cmdk:hover,
+.nav__cmdk:focus-visible {
+    border-color: var(--ink-2);
+    color: var(--ink);
+    background: var(--paper);
+}
+
+.nav__cmdk-key {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    border: 1px solid var(--rule);
+    border-radius: 0.25rem;
+    padding: 0.1rem 0.3rem;
+    background: var(--paper);
+}
+
+/* ------------------------------------------------------- dialog palette -- */
+
+.cmdk[hidden] {
+    display: none;
+}
+
+.cmdk {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(1rem, 8vh, 6rem) 1rem 1rem;
+    background: rgba(20, 20, 15, 0.42);
+    backdrop-filter: blur(2px);
+}
+
+.cmdk__panel {
+    width: min(34rem, 100%);
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    box-shadow: 0 32px 64px -40px rgba(20, 20, 15, 0.6);
+    display: flex;
+    flex-direction: column;
+    max-height: min(32rem, 80vh);
+}
+
+.cmdk__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.cmdk__title {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+    margin: 0;
+    font-weight: 500;
+}
+
+.cmdk__close {
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color var(--t), color var(--t);
+}
+
+.cmdk__close:hover,
+.cmdk__close:focus-visible {
+    border-color: var(--rule);
+    color: var(--ink);
+}
+
+.cmdk__input {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.0625rem;
+    padding: 0.9rem 0.85rem;
+    outline: none;
+}
+
+.cmdk__input::placeholder {
+    color: var(--ink-3);
+}
+
+.cmdk__input:focus-visible {
+    box-shadow: inset 0 -2px 0 0 var(--accent);
+}
+
+.cmdk__list {
+    list-style: none;
+    margin: 0;
+    padding: 0.35rem 0;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.cmdk__group {
+    padding: 0.6rem 0.85rem 0.3rem;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-2);
+}
+
+.cmdk__item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.85rem;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+}
+
+.cmdk__item.is-active {
+    background: var(--paper-2);
+    border-left-color: var(--accent);
+}
+
+.cmdk__item-label {
+    font-size: 0.9375rem;
+    color: var(--ink);
+}
+
+.cmdk__item-note {
+    font-size: 0.6875rem;
+    color: var(--ink-2);
+    text-align: right;
+}
+
+.cmdk__empty {
+    margin: 0;
+    padding: 1.25rem 0.85rem;
+    color: var(--ink-3);
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--rule-soft);
+}
+
+.cmdk__hint {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.55rem 0.85rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-2);
+}
+
+html.cmdk-open,
+html.cmdk-open body {
+    overflow: hidden;
+}
+
+/* ------------------------------------------------------------- toast -- */
+
+.toast[hidden] {
+    display: none;
+}
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    z-index: 95;
+    transform: translate(-50%, 0.75rem);
+    padding: 0.6rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.8125rem;
+    border-left: 2px solid var(--accent);
+    opacity: 0;
+    transition: opacity 240ms var(--ease), transform 240ms var(--ease);
+    pointer-events: none;
+}
+
+.toast.is-on {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ------------------------------------------------------- tombol salin -- */
+
+.contact__copy {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.copy {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.5rem;
+    min-height: 1.75rem;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 0.6875rem;
+    cursor: pointer;
+    transition: border-color var(--t), color var(--t), background var(--t);
+}
+
+.copy:hover,
+.copy:focus-visible {
+    border-color: var(--ink-2);
+    color: var(--ink);
+}
+
+.copy.is-done {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: transparent;
+}
+
+/* semua kontrol memang harus bisa diklik */
+.chip,
+.navtoggle,
+.nav__cmdk,
+.copy {
+    cursor: pointer;
+}
+
+/* ------------------------------------------------------ gerak & a11y -- */
+
+@media (prefers-reduced-motion: reduce) {
+    .progress__bar {
+        transition: none;
+    }
+
+    .toast {
+        transition: none;
+    }
+
+    .cmdk__item {
+        transition: none;
+    }
+}
+
+@media (max-width: 780px) {
+    .nav__cmdk {
+        align-self: flex-start;
+    }
+
+    .cmdk {
+        padding: 0;
+        align-items: flex-end;
+    }
+
+    .cmdk__panel {
+        max-height: 88vh;
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+    }
+
+    .cmdk__hint {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+}
+
+
+/* ==========================================================================
+   Lembar cetak
+   Recruiter menyimpan halaman ini ke PDF. Tanpa aturan di bawah, hasil cetak
+   akan membawa navigasi, tombol sift, dan tata letak dua kolom yang tidak
+   siap dibaca di kertas.
+   ========================================================================== */
+
+@media print {
+    @page {
+        margin: 16mm;
+    }
+
+    /* yang tidak punya guna di kertas */
+    .masthead,
+    .filters,
+    .filters__status,
+    .cmdk,
+    .toast,
+    .progress,
+    .navtoggle,
+    .nav__cmdk,
+    .nav__sep,
+    .skip,
+    .opening__actions,
+    .form,
+    .plate__caption,
+    .copy,
+    .ledger__more {
+        display: none !important;
+    }
+
+    /* semua isi harus tampil, apa pun keadaan filter atau animasi */
+    .entry[hidden] {
+        display: list-item !important;
+    }
+
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .entry,
+    .award,
+    .cert,
+    .timeline__row,
+    .skills__row {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    /* kertas: hitam di atas putih, tanpa bayangan dan aksen latar */
+    html,
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .section--ink {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .section--ink .mono,
+    .section--ink .h2,
+    .section--ink p,
+    .section--ink li {
+        color: #000 !important;
+    }
+
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        filter: none !important;
+        backdrop-filter: none !important;
+    }
+
+    .shell {
+        max-width: none;
+        padding: 0;
+    }
+
+    .opening__grid,
+    .contact,
+    .skills {
+        display: block;
+    }
+
+    .plate {
+        max-width: 60mm;
+        margin: 0 0 8mm;
+    }
+
+    .plate__frame,
+    .entry__thumb {
+        border: 1px solid #000;
+        transform: none !important;
+    }
+
+    .entry__link {
+        display: block;
+        padding: 4mm 0;
+        border-bottom: 1px solid #000;
+    }
+
+    .entry__thumb {
+        margin-top: 3mm;
+        max-width: 90mm;
+    }
+
+    .h1,
+    .display,
+    .h2 {
+        color: #000 !important;
+    }
+
+    .display .line > span {
+        animation: none !important;
+    }
+
+    /* tautan penting harus terbaca sebagai teks di kertas */
+    .contact__list a[href^="http"]::after,
+    .contact__list a[href^="mailto"]::after,
+    .foot__meta a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-family: var(--mono);
+        font-size: 9pt;
+        word-break: break-all;
+    }
+
+    .lnk {
+        text-decoration: underline;
+    }
+
+    a {
+        color: #000 !important;
+    }
+
+    .section {
+        padding-block: 6mm 0;
     }
 }

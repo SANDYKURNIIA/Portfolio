@@ -4,9 +4,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sandy Kurnia Ramadhan — Jaringan, Keamanan, Perangkat Lunak</title>
+    <title>Sandy Kurnia Ramadhan: Jaringan, Keamanan, Perangkat Lunak</title>
     <meta name="description"
         content="Portofolio Sandy Kurnia Ramadhan, mahasiswa Teknologi Rekayasa Komputer Politeknik Caltex Riau. Aplikasi web, Android, dan desktop dengan Laravel, Kotlin, dan Java; sertifikasi MTCNA; Juara II Cyber CTF PCR 2026.">
+    <link rel="canonical" href="https://sandykurniia.github.io/Portfolio/">
+
+    <!-- Kartu pratinjau: tautan ini dibagikan lewat LinkedIn, GitHub, dan PDF CV,
+         jadi pratinjau yang muncul harus membawa nama dan identitasnya. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sandy Kurnia Ramadhan">
+    <meta property="og:title" content="Sandy Kurnia Ramadhan: Jaringan, Keamanan, Perangkat Lunak">
+    <meta property="og:description"
+        content="Network Engineer, Cyber Security, dan Web &amp; Mobile Developer. Laravel, Kotlin, Java; sertifikasi MTCNA; Juara II Cyber CTF Politeknik Caltex Riau 2026.">
+    <meta property="og:url" content="https://sandykurniia.github.io/Portfolio/">
+    <meta property="og:image" content="https://sandykurniia.github.io/Portfolio/dist/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt"
+        content="Sandy Kurnia Ramadhan. Network Engineer, Cyber Security, dan Web &amp; Mobile Developer.">
+    <meta property="og:locale" content="id_ID">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sandy Kurnia Ramadhan: Jaringan, Keamanan, Perangkat Lunak">
+    <meta name="twitter:description"
+        content="Network Engineer, Cyber Security, dan Web &amp; Mobile Developer. Laravel, Kotlin, Java; MTCNA; Juara II Cyber CTF PCR 2026.">
+    <meta name="twitter:image" content="https://sandykurniia.github.io/Portfolio/dist/og-image.png">
+
     <meta name="theme-color" content="#f1f1ee">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/schibsted-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,7 +41,7 @@
 
     <header class="masthead">
         <div class="masthead__inner">
-            <a class="mark" href="#atas" aria-label="Sandy Kurnia Ramadhan — ke atas">
+            <a class="mark" href="#atas" aria-label="Sandy Kurnia Ramadhan, ke atas">
                 <span class="mark__initials">SKR</span>
                 <span class="mark__name">Sandy Kurnia Ramadhan</span>
             </a>
@@ -33,7 +56,15 @@
                 <a href="#rekam-jejak" data-nav="rekam-jejak">Rekam jejak</a>
                 <a href="#kemampuan" data-nav="kemampuan">Kemampuan</a>
                 <a href="#kontak" data-nav="kontak">Kontak</a>
+                <span class="nav__sep" aria-hidden="true"></span>
+                <button class="nav__cmdk" id="cmdkOpen" type="button" aria-haspopup="dialog"
+                    aria-controls="cmdk" aria-label="Cari bagian, proyek, atau aksi">
+                    <span class="nav__cmdk-label">Cari</span>
+                    <kbd class="nav__cmdk-key" id="cmdkKey">Ctrl K</kbd>
+                </button>
+            </nav>
         </div>
+        <div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
     </header>
 
     <main id="atas">
@@ -54,7 +85,7 @@
                             Mahasiswa Teknologi Rekayasa Komputer di Politeknik Caltex Riau, 2023–2027.
                             Menulis aplikasi dengan Laravel, Kotlin, dan Java; merawat jaringan lewat
                             sertifikasi MTCNA; mengasah keamanan aplikasi di kompetisi CTF. Isi halaman ini
-                            adalah buktinya — kode, tangkapan layar, dan tanggal.
+                            adalah buktinya: kode, tangkapan layar, dan tanggal.
                         </p>
 
                         <div class="opening__actions">
@@ -66,6 +97,7 @@
                     </div>
 
                     <figure class="plate">
+                        <span class="plate__sheet" aria-hidden="true"></span>
                         <div class="plate__frame">
                             <img src="dist/Foto.jpg" width="720" height="1080"
                                 alt="Sandy Kurnia Ramadhan di tepi Danau Toba saat senja.">
@@ -283,7 +315,7 @@
                     <li class="award">
                         <span class="award__place mono">Juara II</span>
                         <div class="award__body">
-                            <h3 class="award__title">Cyber CTF — Politeknik Caltex Riau</h3>
+                            <h3 class="award__title">Cyber CTF, Politeknik Caltex Riau</h3>
                             <p class="award__note">
                                 Kategori web exploitation, kriptografi, forensik, dan reverse engineering.
                             </p>
@@ -293,7 +325,7 @@
                     <li class="award">
                         <span class="award__place mono">Juara III</span>
                         <div class="award__body">
-                            <h3 class="award__title">IDCloudCamp — IDCloudhost</h3>
+                            <h3 class="award__title">IDCloudCamp, IDCloudhost</h3>
                             <p class="award__note">
                                 Kompetisi komputasi awan yang diselenggarakan IDCloudhost.
                             </p>
@@ -310,7 +342,7 @@
                 <ul class="certs">
                     <li class="cert">
                         <span class="cert__year mono">2026</span>
-                        <span class="cert__name">MTCNA — MikroTik Certified Network Associate</span>
+                        <span class="cert__name">MTCNA (MikroTik Certified Network Associate)</span>
                         <span class="cert__issuer mono">MikroTik</span>
                     </li>
                     <li class="cert">
@@ -325,7 +357,7 @@
                     </li>
                     <li class="cert">
                         <span class="cert__year mono">2025</span>
-                        <span class="cert__name">Red Hat Academy Program — Learner</span>
+                        <span class="cert__name">Red Hat Academy Program, Learner</span>
                         <span class="cert__issuer mono">Red Hat</span>
                     </li>
                 </ul>
@@ -381,7 +413,7 @@
                         <span class="timeline__year mono">2027</span>
                         <div class="timeline__body">
                             <p class="timeline__title">Rencana kelulusan</p>
-                            <p class="timeline__note">Belum berjalan — dicantumkan supaya urutannya utuh.</p>
+                            <p class="timeline__note">Belum berjalan. Dicantumkan supaya urutannya utuh.</p>
                         </div>
                     </li>
                 </ol>
@@ -389,7 +421,7 @@
                 <div class="orgs">
                     <h3 class="orgs__head mono">Organisasi</h3>
                     <ul>
-                        <li><span class="orgs__name">Badan Legislatif Mahasiswa — Komisi 5</span> <span
+                        <li><span class="orgs__name">Badan Legislatif Mahasiswa, Komisi 5</span> <span
                                 class="orgs__role">Advokasi dan aspirasi mahasiswa</span></li>
                         <li><span class="orgs__name">HIMAKOM</span> <span class="orgs__role">Himpunan mahasiswa
                                 program studi</span></li>
@@ -448,7 +480,13 @@
                         <dl class="contact__list">
                             <div>
                                 <dt class="mono">Email</dt>
-                                <dd><a class="lnk" href="mailto:sandybkng@gmail.com">sandybkng@gmail.com</a></dd>
+                                <dd class="contact__copy">
+                                    <a class="lnk" href="mailto:sandybkng@gmail.com">sandybkng@gmail.com</a>
+                                    <button class="copy" type="button" data-copy="sandybkng@gmail.com"
+                                        aria-label="Salin alamat email ke papan klip">
+                                        <span class="copy__label">Salin</span>
+                                    </button>
+                                </dd>
                             </div>
                             <div>
                                 <dt class="mono">Telepon</dt>
@@ -457,6 +495,10 @@
                             <div>
                                 <dt class="mono">Lokasi</dt>
                                 <dd>Rumbai, Pekanbaru, Riau</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Waktu setempat</dt>
+                                <dd><time id="jamWib" class="mono" datetime="">--:--</time> WIB</dd>
                             </div>
                             <div>
                                 <dt class="mono">Di tempat lain</dt>
@@ -517,7 +559,7 @@
     <footer class="foot">
         <div class="shell foot__inner">
             <p class="foot__id">
-                <span class="mono">SKR</span> Sandy Kurnia Ramadhan — Rumbai, Pekanbaru
+                <span class="mono">SKR</span> Sandy Kurnia Ramadhan, Rumbai, Pekanbaru
             </p>
             <p class="foot__meta mono">
                 <a class="lnk" href="https://github.com/SANDYKURNIIA" target="_blank" rel="noopener">GitHub</a>
@@ -527,6 +569,29 @@
             </p>
         </div>
     </footer>
+
+    <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-labelledby="cmdkTitle" hidden>
+        <div class="cmdk__panel">
+            <div class="cmdk__head">
+                <h2 class="cmdk__title mono" id="cmdkTitle">Lompat ke</h2>
+                <button class="cmdk__close" id="cmdkClose" type="button" aria-label="Tutup pencarian">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <input class="cmdk__input" id="cmdkInput" type="text" role="combobox" aria-expanded="true"
+                aria-controls="cmdkList" aria-autocomplete="list" autocomplete="off" spellcheck="false"
+                placeholder="Cari bagian, proyek, atau aksi">
+            <ul class="cmdk__list" id="cmdkList" role="listbox" aria-label="Hasil pencarian"></ul>
+            <p class="cmdk__empty" id="cmdkEmpty" hidden>Belum ada yang cocok. Coba kata lain.</p>
+            <p class="cmdk__hint mono">
+                <span>&uarr; &darr; pindah</span>
+                <span>Enter buka</span>
+                <span>Esc tutup</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <script src="script.js"></script>
 </body>
