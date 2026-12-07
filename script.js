@@ -731,4 +731,78 @@
             if (e.key === 'Escape') close();
         });
     })();
+
+    /* ------------------------------------------------------ dekode judul -- */
+
+    // Judul didekode sekali saat halaman dibuka, tidak pernah berulang.
+    // Alasannya: tesis situs ini membangun lalu membongkar, dan teks yang
+    // resolve dari kekacauan menyampaikan itu tanpa satu pun kata tambahan.
+    //
+    // Lebar diukur sebelum diganggu dan dikunci selama animasi, supaya
+    // pergantian glyph tidak menggeser paragraf di bawahnya (CLS).
+    (function decodeJudul() {
+        if (reduced) return;
+
+        var h1 = document.getElementById('judul');
+        if (!h1) return;
+
+        var spans = Array.prototype.slice.call(h1.querySelectorAll('.line > span'));
+        if (!spans.length) return;
+
+        var asli = spans.map(function (span) { return span.textContent; });
+
+        // nama yang dibaca pembaca layar harus teks akhir, bukan glyph acak
+        h1.setAttribute('aria-label', asli.join(' ').replace(/\s+/g, ' '));
+
+        // kunci lebar tiap baris pada ukuran teks akhirnya
+        var lebar = spans.map(function (span) {
+            var w = span.getBoundingClientRect().width;
+            span.style.minWidth = w.toFixed(2) + 'px';
+            return w;
+        });
+
+        var GLYPH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&*+=<>/';
+        var DURASI = 620;   // ms untuk menyelesaikan satu baris
+        var JEDA = 90;      // ms jeda antar baris
+        var selesai = 0;
+
+        function pulaskan(i) {
+            selesai += 1;
+            if (selesai === spans.length) {
+                spans.forEach(function (span) { span.style.minWidth = ''; });
+            }
+        }
+
+        spans.forEach(function (span, i) {
+            var target = asli[i];
+            var n = target.length;
+            var mulai = i * JEDA;
+            var t0 = 0;
+
+            function langkah(now) {
+                if (!t0) t0 = now;
+                var p = (now - t0 - mulai) / DURASI;
+
+                if (p >= 1) {
+                    span.textContent = target;
+                    pulaskan(i);
+                    return;
+                }
+
+                var out = '';
+                for (var k = 0; k < n; k++) {
+                    // huruf paling kiri selesai lebih dulu
+                    var batas = (k + 1) / n;
+                    out += p >= batas
+                        ? target.charAt(k)
+                        : GLYPH.charAt((Math.floor(now / 70) * 31 + k * 17 + i) % GLYPH.length);
+                }
+
+                span.textContent = out;
+                requestAnimationFrame(langkah);
+            }
+
+            requestAnimationFrame(langkah);
+        });
+    })();
 })();
