@@ -2342,6 +2342,120 @@ html.cmdk-open body {
 
 
 /* ==========================================================================
+   Tipografi, lapis kedua
+   Empat olahan, masing-masing satu alasan:
+   nomor bagian = penanda posisi di dokumen panjang;
+   isi kata saat digulir = laju baca, bukan hiasan;
+   angka tahun garis luar = membedakan bukti dari narasi;
+   satu kata beraksen di judul = titik berat kalimat.
+   ========================================================================== */
+
+/* ---------------------------------------------------- nomor bagian -- */
+
+.section__idx {
+    display: block;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 0.55rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.section--ink .section__idx {
+    color: var(--paper-3);
+}
+
+/* ------------------------------------------- isi kata mengikuti gulir -- */
+
+/* Paragraf rekam jejak menyala kata demi kata saat melewati bidang baca.
+   Fungsinya laju baca: pembaca tahu sudah sampai mana dalam narasi.
+   Tidak dipakai pada lede beranda, karena itu harus terbaca utuh seketika. */
+.timeline__note .w {
+    color: var(--ink-3);
+    transition: color 300ms var(--ease);
+}
+
+.timeline__note .w.is-lit {
+    color: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline__note .w {
+        color: var(--ink-2);
+        transition: none;
+    }
+}
+
+/* ------------------------------------------ angka tahun garis luar -- */
+
+/* Tahun adalah tanggal bukti, bukan judul. Garis luar memisahkannya
+   dari teks naratif, lalu terisi saat barisnya disentuh. */
+.entry__year {
+    font-family: var(--mono);
+    font-size: 1.75rem;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--ink);
+    transition: color 260ms var(--ease);
+    font-variant-numeric: tabular-nums;
+}
+
+.entry__link:hover .entry__year,
+.entry__link:focus-visible .entry__year {
+    color: var(--ink);
+}
+
+.timeline__year {
+    font-family: var(--mono);
+    font-size: 1.5rem;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--ink);
+    font-variant-numeric: tabular-nums;
+    transition: color 260ms var(--ease);
+}
+
+.timeline__row:hover .timeline__year {
+    color: var(--ink);
+}
+
+/* ------------------------------------------- satu kata beraksen -- */
+
+/* Kata terakhir judul memegang titik berat kalimat: miring dan beraksen. */
+.display em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: -0.015em;
+}
+
+/* ----------------------------------------------------- cetak aman -- */
+
+@media print {
+    .entry__year,
+    .timeline__year {
+        color: #000 !important;
+        -webkit-text-stroke: 0 !important;
+    }
+
+    .timeline__note .w {
+        color: #000 !important;
+    }
+
+    .display em {
+        color: #000 !important;
+    }
+
+    .section__idx {
+        color: #000 !important;
+    }
+}
+
+/* ==========================================================================
    Lembar cetak
    Recruiter menyimpan halaman ini ke PDF. Tanpa aturan di bawah, hasil cetak
    akan membawa navigasi, tombol sift, dan tata letak dua kolom yang tidak

@@ -766,10 +766,26 @@
         var JEDA = 90;      // ms jeda antar baris
         var selesai = 0;
 
+        // satu kata beraksen: titik berat kalimat, bukan aksen di mana-mana
+        var KATA_AKSEN = 'membobolnya.';
+
+        function beriAksen() {
+            spans.forEach(function (span) {
+                if (span.textContent.indexOf(KATA_AKSEN) === -1) return;
+                span.innerHTML = span.innerHTML === ''
+                    ? ''
+                    : span.textContent
+                        .replace(KATA_AKSEN, '\u0000' + KATA_AKSEN + '\u0001')
+                        .replace('\u0000', '<em>')
+                        .replace('\u0001', '</em>');
+            });
+        }
+
         function pulaskan(i) {
             selesai += 1;
             if (selesai === spans.length) {
                 spans.forEach(function (span) { span.style.minWidth = ''; });
+                beriAksen();
             }
         }
 
@@ -804,5 +820,65 @@
 
             requestAnimationFrame(langkah);
         });
+    })();
+    /* ------------------------------------------------- isi kata saat gulir -- */
+
+    // Paragraf rekam jejak menyala kata demi kata saat melewati bidang baca.
+    // Tidak dipakai pada lede beranda: paragraf itu harus terbaca utuh seketika.
+    (function isiKata() {
+        if (reduced) return;
+
+        var paragraf = Array.prototype.slice.call(document.querySelectorAll('.timeline__note'));
+        if (!paragraf.length) return;
+
+        var blok = [];
+
+        paragraf.forEach(function (el) {
+            var kata = el.textContent.split(/(\s+)/).filter(function (t) { return t.trim() !== ''; });
+            if (!kata.length) return;
+
+            el.textContent = '';
+            var spans = [];
+
+            kata.forEach(function (t) {
+                var w = document.createElement('span');
+                w.className = 'w';
+                w.textContent = t;
+                el.appendChild(w);
+                spans.push(w);
+            });
+
+            blok.push({ el: el, spans: spans, lit: -1 });
+        });
+
+        function perbarui() {
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            var mulai = vh * 0.92;
+            var akhir = vh * 0.42;
+
+            blok.forEach(function (b) {
+                var r = b.el.getBoundingClientRect();
+                var progres = (mulai - r.top) / (mulai - akhir);
+                progres = Math.max(0, Math.min(1, progres));
+
+                var target = Math.round(progres * b.spans.length);
+                if (target === b.lit) return;
+                b.lit = target;
+
+                for (var i = 0; i < b.spans.length; i++) {
+                    b.spans[i].classList.toggle('is-lit', i < target);
+                }
+            });
+        }
+
+        var raf = 0;
+        function minta() {
+            if (raf) return;
+            raf = requestAnimationFrame(function () { raf = 0; perbarui(); });
+        }
+
+        window.addEventListener('scroll', minta, { passive: true });
+        window.addEventListener('resize', minta);
+        perbarui();
     })();
 })();
