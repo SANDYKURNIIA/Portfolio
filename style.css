@@ -1928,23 +1928,34 @@ ul {
     }
 }
 
-@media (max-width: 480px) {
-    body {
-        font-size: 1rem;
-    }
-
+/* Satu kolom untuk semua lebar HP, bukan hanya di bawah 480px.
+   Rentang 481 sampai 780 sebelumnya masih memakai grid tiga kolom milik
+   desktop, sehingga kartu proyek terjepit di kolom kiri yang sempit. */
+@media (max-width: 780px) {
     .entry__link {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
             'meta'
             'body'
             'thumb';
+        gap: 1rem;
     }
 
     .entry__meta {
         flex-direction: row;
+        align-items: baseline;
         gap: 0.75rem;
         padding-top: 0;
+    }
+
+    .entry__thumb {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 0.25rem;
+    }
+
+    .entry__thumb--tall img {
+        max-width: 46%;
     }
 
     .award {
@@ -1953,10 +1964,21 @@ ul {
             'body'
             'year';
         grid-template-columns: minmax(0, 1fr);
+        gap: 0.5rem;
     }
 
     .award__year {
         text-align: left;
+    }
+
+    .timeline__row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.35rem;
+    }
+
+    .skills__row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.3rem;
     }
 
     .contact__list > div {
@@ -1967,6 +1989,12 @@ ul {
     .foot__inner {
         flex-direction: column;
         gap: 0.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 1rem;
     }
 }
 
@@ -2350,6 +2378,23 @@ html.cmdk-open body {
    satu kata beraksen di judul = titik berat kalimat.
    ========================================================================== */
 
+/* --------------------------------------------------- jaring pengaman -- */
+
+/* Nama berkas dan URL panjang bisa memaksa halaman melebar di layar HP.
+   Ini jaring pengaman, bukan tata letak: kata apa pun boleh dipatahkan
+   daripada mendorong seluruh halaman ke samping. */
+.display,
+.h2,
+.opening__lede,
+.timeline__note,
+.entry__desc,
+.entry__stack,
+.award__note,
+.skills__value,
+.case__block p {
+    overflow-wrap: anywhere;
+}
+
 /* ---------------------------------------------------- nomor bagian -- */
 
 .section__idx {
@@ -2436,9 +2481,15 @@ html.cmdk-open body {
 /* ----------------------------------------------------- cetak aman -- */
 
 @media print {
+    /* Garis luar tidak berarti di kertas, jadi tahun dicetak penuh hitam.
+       -webkit-text-fill-color ikut direset: kalau hanya color yang diubah,
+       isi huruf tetap transparan dan tahun hilang dari hasil cetak. */
+    .entry .entry__year,
+    .timeline .timeline__year,
     .entry__year,
     .timeline__year {
         color: #000 !important;
+        -webkit-text-fill-color: #000 !important;
         -webkit-text-stroke: 0 !important;
     }
 

@@ -743,6 +743,14 @@
     (function decodeJudul() {
         if (reduced) return;
 
+        // Di layar HP judul dilewati. Alasannya bukan selera: judul adalah
+        // elemen terbesar yang pertama terlihat, dan menggantinya dengan
+        // huruf acak membuat halaman terbaca rusak kalau animasinya belum
+        // selesai saat pembaca mulai memindai. Di layar kecil, teks langsung
+        // tampil; di layar lebar, animasinya punya ruang untuk terbaca.
+        if (window.matchMedia('(max-width: 780px)').matches) return;
+        if (window.matchMedia('print').matches) return;
+
         var h1 = document.getElementById('judul');
         if (!h1) return;
 
@@ -750,6 +758,18 @@
         if (!spans.length) return;
 
         var asli = spans.map(function (span) { return span.textContent; });
+
+        // Mencetak di tengah animasi akan menghasilkan huruf acak di kertas.
+        // Sebelum dialog cetak dibuka, semua baris dipaksa ke teks akhirnya.
+        function selesaikanSemua() {
+            spans.forEach(function (span, i) {
+                span.textContent = asli[i];
+                span.style.minWidth = '';
+            });
+            selesai = spans.length;
+        }
+
+        window.addEventListener('beforeprint', selesaikanSemua);
 
         // nama yang dibaca pembaca layar harus teks akhir, bukan glyph acak
         h1.setAttribute('aria-label', asli.join(' ').replace(/\s+/g, ' '));
@@ -833,22 +853,44 @@
 
         var blok = [];
 
-        paragraf.forEach(function (el) {
-            var kata = el.textContent.split(/(\s+)/).filter(function (t) { return t.trim() !== ''; });
-            if (!kata.length) return;
+        // Bungkus kata HANYA pada simpul teks. Simpul <a> dibiarkan utuh,
+        // dan pemisah antarkata tetap jadi simpul teks biasa, supaya spasi
+        // tidak hilang (tanpa spasi, satu paragraf jadi satu baris tak
+        // terputus dan memaksa halaman melebar di layar HP).
+        function bungkusKata(simpul, spans) {
+            Array.prototype.slice.call(simpul.childNodes).forEach(function (n) {
+                if (n.nodeType === 3) {
+                    var teks = n.nodeValue;
+                    if (!teks || !teks.trim()) return;
 
-            el.textContent = '';
-            var spans = [];
+                    var frag = document.createDocumentFragment();
 
-            kata.forEach(function (t) {
-                var w = document.createElement('span');
-                w.className = 'w';
-                w.textContent = t;
-                el.appendChild(w);
-                spans.push(w);
+                    teks.split(/(\s+)/).forEach(function (bagian) {
+                        if (bagian === '') return;
+
+                        if (/^\s+$/.test(bagian)) {
+                            frag.appendChild(document.createTextNode(bagian));
+                            return;
+                        }
+
+                        var w = document.createElement('span');
+                        w.className = 'w';
+                        w.textContent = bagian;
+                        frag.appendChild(w);
+                        spans.push(w);
+                    });
+
+                    simpul.replaceChild(frag, n);
+                } else if (n.nodeType === 1 && n.tagName !== 'A') {
+                    bungkusKata(n, spans);
+                }
             });
+        }
 
-            blok.push({ el: el, spans: spans, lit: -1 });
+        paragraf.forEach(function (el) {
+            var spans = [];
+            bungkusKata(el, spans);
+            if (spans.length) blok.push({ el: el, spans: spans, lit: -1 });
         });
 
         function perbarui() {
